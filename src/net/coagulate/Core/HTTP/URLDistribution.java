@@ -46,7 +46,10 @@ public final class URLDistribution implements HttpRequestHandlerMapper {
 	
 	@Override
 	public HttpRequestHandler lookup(final HttpRequest httpRequest) {
-		final String url=httpRequest.getRequestLine().getUri().toLowerCase();
+		final String url = httpRequest.getRequestLine().getUri().toLowerCase();
+		return lookup(url);
+	}
+	public URLMapper<?> lookup(final String url) {
 		if (DEBUG_LOOKUP) {
 			logger().fine("HTTP Distribution Lookup for "+url);
 		}

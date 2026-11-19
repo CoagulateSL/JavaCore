@@ -342,7 +342,7 @@ public abstract class URLMapper<T> implements HttpRequestHandler {
 	                                        Map<String,String> parameters,
 	                                        Map<String,String> cookies);
 	
-	protected T lookupPageFromUri(final String uri) {
+	public T lookupPageFromUri(final String uri) {
 		if (exact.containsKey(uri)) {
 			if (DEBUG_MAPPING) {
 				System.out.println("Exact match "+exact.get(uri).getClass().getCanonicalName());
@@ -362,6 +362,9 @@ public abstract class URLMapper<T> implements HttpRequestHandler {
 		int matchedPrefixLength=-1;
 		T matchedHandler=null;
 		for (final String prefix: prefixes.keySet()) {
+			if (DEBUG_MAPPING) {
+				System.out.println("Checking prefix "+prefix+" against input "+uri);
+			}
 			if (uri.startsWith(prefix)) {
 				if (prefix.length()>matchedPrefixLength) {
 					matchedPrefix=prefix;
@@ -371,6 +374,7 @@ public abstract class URLMapper<T> implements HttpRequestHandler {
 			}
 		}
 		if (DEBUG_MAPPING) {
+			System.out.println(matchedHandler);
 			System.out.println("Matched prefix "+matchedPrefix+" for url "+uri);
 			if (matchedHandler==null) {
 				System.out.println("Prefix match returned null match, this is now a 404");
@@ -379,8 +383,9 @@ public abstract class URLMapper<T> implements HttpRequestHandler {
 			}
 		}
 		if (matchedHandler==null) {
-			logger.log(Level.FINE,"Requested URI '{0}' was not mapped to a page - returning 404.",uri);
-			return null;
+			if (!uri.equalsIgnoreCase("/favicon.ico")) {
+				logger.log(Level.FINE, "Requested URI '{0}' was not mapped to a page - returning 404.", uri);
+			}
 		}
 		return matchedHandler;
 	}
