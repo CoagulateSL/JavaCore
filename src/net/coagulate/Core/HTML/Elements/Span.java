@@ -20,4 +20,9 @@ public class Span extends TagPair {
 	public String tag() {
 		return "span";
 	}
+
+	public Container bgColor(String color) {
+		addAttribute("style","background-color: "+color+";");
+		return this;
+	}
 }
