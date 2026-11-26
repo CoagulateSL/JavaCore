@@ -18,7 +18,7 @@ public class TableRow extends TagPair {
 		return this;
 	}
 	public TableRow rowColor(String color) {
-		addAttribute("bgcolor", color);
+		replaceAttribute("bgcolor", color);
 		return this;
 	}
 	@Override
